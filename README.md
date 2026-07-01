@@ -41,6 +41,33 @@ chmod +x osctl
 osctl legge la configurazione da `~/.osctl/config.toml` (profili per ambiente, endpoint,
 autenticazione via certificato client o password). Vedi `osctl --help`.
 
+Parti dall'esempio commentato [`config.example.toml`](config.example.toml):
+
+```bash
+mkdir -p ~/.osctl
+curl -fsSL -o ~/.osctl/config.toml \
+  https://raw.githubusercontent.com/disoardi/osctl-dist/main/config.example.toml
+# poi edita ~/.osctl/config.toml con endpoint, cluster_name e path dei certificati
+```
+
+Struttura minima (profilo con certificato client):
+
+```toml
+[default]
+env = "systest"
+
+[environments.systest]
+name         = "SYSTEST"
+endpoint     = "https://<HOST>:9200"
+cluster_name = "<CLUSTER_NAME>"
+
+[environments.systest.auth]
+type = "cert"
+ca   = "~/.osctl/certs/root-ca.pem"
+cert = "~/.osctl/certs/admin.pem"
+key  = "~/.osctl/certs/admin-key.pem"
+```
+
 ## Uso
 
 | Tasto | Azione |

@@ -1,0 +1,58 @@
+# ============================================================================
+# osctl — file di configurazione di esempio
+# ----------------------------------------------------------------------------
+# Copia in:  ~/.osctl/config.toml
+#   mkdir -p ~/.osctl && cp config.example.toml ~/.osctl/config.toml
+# Oppure passa un percorso alternativo:  osctl --config /path/to/config.toml
+#
+# Sostituisci i valori <PLACEHOLDER> con quelli reali del tuo ambiente.
+# NON committare mai il config reale né i certificati (sono in .gitignore).
+# ============================================================================
+
+# Ambiente usato quando lanci osctl senza --env.
+[default]
+env = "systest"
+
+# ----------------------------------------------------------------------------
+# Ambiente con autenticazione via CERTIFICATO CLIENT (mTLS) — path ISP admin.
+# ----------------------------------------------------------------------------
+[environments.systest]
+name         = "SYSTEST"                          # etichetta mostrata nella TUI
+endpoint     = "https://<HOST>:9200"              # base URL del cluster
+cluster_name = "<CLUSTER_NAME>"                   # nome cluster atteso (header)
+
+# Opzionali (usati dalle fasi successive / tuning):
+admins        = ["<ADMIN_USER_1>", "<ADMIN_USER_2>"]  # verifica all_access (RBAC, S3)
+# ldap_csv_path = "~/.osctl/Ldap-Indici.csv"          # abilita il diff mapping (S3)
+# timeout_secs  = 10                                   # timeout HTTP in secondi (default 10)
+
+# Il blocco auth DEVE stare dopo le chiavi scalari dell'ambiente.
+[environments.systest.auth]
+type = "cert"
+ca   = "~/.osctl/certs/root-ca.pem"               # CA che firma i nodi del cluster
+cert = "~/.osctl/certs/admin.pem"                 # certificato client (admin)
+key  = "~/.osctl/certs/admin-key.pem"             # chiave privata (PKCS#8 o PKCS#1)
+
+# ----------------------------------------------------------------------------
+# Ambiente con autenticazione via PASSWORD (HTTP Basic).
+# La password viene chiesta a runtime (senza echo) e non è mai scritta su file.
+# ----------------------------------------------------------------------------
+[environments.svil]
+name         = "SVIL"
+endpoint     = "https://<HOST>:9200"
+cluster_name = "<CLUSTER_NAME>"
+
+[environments.svil.auth]
+type     = "password"
+username = "<USERNAME>"
+
+# ----------------------------------------------------------------------------
+# Aggiungi altri ambienti duplicando un blocco:
+#   [environments.prod]
+#   name = "PROD"
+#   ...
+#   [environments.prod.auth]
+#   type = "cert"
+#   ...
+# Poi selezionali con:  osctl --env prod
+# ----------------------------------------------------------------------------
