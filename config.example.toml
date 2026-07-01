@@ -25,6 +25,11 @@ cluster_name = "<CLUSTER_NAME>"                   # nome cluster atteso (header)
 admins        = ["<ADMIN_USER_1>", "<ADMIN_USER_2>"]  # verifica all_access (RBAC, S3)
 # ldap_csv_path = "~/.osctl/Ldap-Indici.csv"          # abilita il diff mapping (S3)
 # timeout_secs  = 10                                   # timeout HTTP in secondi (default 10)
+#
+# Opt-in per cluster con PKI X.509 v1 (rustls/webpki accettano solo v3).
+# ATTENZIONE: disabilita la verifica dell'identità del server (no MITM protection);
+# resta l'mTLS col cert client. Default false. Vedi issue #13/#14.
+# tls_insecure_skip_verify = true
 
 # Il blocco auth DEVE stare dopo le chiavi scalari dell'ambiente.
 [environments.systest.auth]
